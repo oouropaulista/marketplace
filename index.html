@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça a Central Marketplaces, um aplicativo de uso interno em desenvolvimento para organizar anúncios, preços, estoque e pedidos da empresa no Mercado Livre e na Shopee.">
+  <meta name="theme-color" content="#112c35">
+  <title>Central Marketplaces — Apresentação do aplicativo</title>
+  <style>
+    :root { --ink:#122e37; --muted:#53656d; --paper:#f5f7f8; --line:#dce4e7; --green:#d7f781; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:2rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; text-underline-offset:4px; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #287b6e; outline-offset:6px; }
+    .skip { position:absolute; top:-100px; left:1rem; z-index:2; padding:.7rem 1rem; background:white; }
+    .skip:focus { top:1rem; }
+    .wrap { width:min(1160px,calc(100% - 64px)); margin-inline:auto; }
+    header { background:white; border-bottom:1px solid var(--line); }
+    .nav { min-height:96px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; text-decoration:none; line-height:1.25; }
+    .brand-mark { display:grid; place-items:center; width:42px; height:42px; background:var(--ink); color:var(--green); border-radius:12px; letter-spacing:-1px; }
+    .brand small { display:block; color:var(--muted); font-size:.8125rem; font-weight:450; margin-top:3px; }
+    nav { display:flex; gap:28px; font-size:.875rem; font-weight:600; }
+    nav a { text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    .hero { display:grid; grid-template-columns:1.05fr 1fr; gap:64px; align-items:center; padding-block:84px 76px; }
+    .eyebrow { color:var(--muted); font-size:.8125rem; font-weight:750; letter-spacing:1.8px; text-transform:uppercase; margin:0 0 22px; }
+    h1 { font-size:clamp(2.75rem,5.4vw,4.5rem); line-height:1.04; letter-spacing:-3.3px; margin:0 0 25px; font-weight:750; }
+    h1 span { color:#47796e; }
+    .lead { color:var(--muted); font-size:1.125rem; max-width:500px; margin:0; line-height:1.75; }
+    .actions { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin-top:30px; }
+    .button { display:inline-block; padding:13px 21px; background:var(--ink); color:white; border-radius:8px; text-decoration:none; font-size:.9375rem; font-weight:650; }
+    .button:hover { background:#28525b; }
+    .text-link { font-size:.9375rem; font-weight:650; }
+    .hero-note { margin:25px 0 0; font-size:.875rem; color:var(--muted); }
+    .operation { border-radius:22px; background:var(--ink); color:white; padding:28px; box-shadow:0 24px 46px -30px #19374070; }
+    .operation-top { display:flex; justify-content:space-between; gap:14px; align-items:center; margin-bottom:26px; font-size:.875rem; }
+    .preview-label { border:1px solid #789197; border-radius:5px; padding:3px 8px; color:#d3e0e3; font-size:.75rem; }
+    .channels { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .channel { padding:18px; border:1px solid #466069; border-radius:12px; background:#1d3b44; }
+    .channel strong { display:block; font-size:1rem; }
+    .channel small { display:block; margin-top:5px; color:#c1d2d6; font-size:.8125rem; }
+    .channel.ml { border-top:3px solid #ffe77c; }
+    .channel.shopee { border-top:3px solid #ffa78a; }
+    .connector { height:40px; display:flex; justify-content:center; }
+    .connector::before { content:""; width:52%; border:1px solid #70888e; border-top:0; height:20px; border-radius:0 0 8px 8px; }
+    .center-box { background:var(--green); color:var(--ink); border-radius:12px; text-align:center; padding:22px 16px; }
+    .center-box strong { display:block; font-size:1.125rem; }
+    .center-box span { display:block; font-size:.875rem; margin-top:3px; }
+    .operations-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+    .operations-grid span { border:1px solid #466069; border-radius:8px; text-align:center; padding:10px 7px; font-size:.875rem; }
+    .operation-caption { margin:20px 0 0; font-size:.8125rem; color:#c1d2d6; line-height:1.65; }
+    .project-strip { border-block:1px solid var(--line); background:white; }
+    .strip-inner { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding-block:24px; }
+    .strip-item { padding-left:20px; border-left:2px solid #b3c6c0; }
+    .strip-item strong { display:block; font-size:.9375rem; }
+    .strip-item span { color:var(--muted); font-size:.875rem; }
+    section { padding-block:76px; }
+    .section-head { display:flex; justify-content:space-between; gap:40px; align-items:end; margin-bottom:34px; }
+    h2 { font-size:clamp(1.9rem,3vw,2.5rem); line-height:1.17; letter-spacing:-1.2px; margin:0; }
+    .section-head p { margin:0; max-width:370px; color:var(--muted); }
+    .section-head .eyebrow { margin-bottom:12px; }
+    .features { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .feature { background:white; border:1px solid var(--line); padding:26px 23px; border-radius:12px; }
+    .icon { width:40px; height:40px; display:grid; place-items:center; background:#edf3ef; border-radius:10px; margin-bottom:24px; color:#35685c; }
+    .icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    h3 { margin:0 0 10px; font-size:1.0625rem; letter-spacing:-.2px; }
+    .feature p { color:var(--muted); font-size:.9375rem; margin:0; }
+    .integration-section { background:#eaf0ee; border-block:1px solid #d7e1dc; }
+    .integration-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+    .integration-intro p { color:var(--muted); max-width:470px; margin-top:22px; }
+    .steps { margin:0; padding:0; list-style:none; }
+    .steps li { border-bottom:1px solid #cbd9d2; padding:0 0 22px; margin-bottom:22px; }
+    .steps li:last-child { border:0; padding-bottom:0; margin-bottom:0; }
+    .steps p { color:var(--muted); margin:6px 0 0; font-size:.9375rem; }
+    .integration-note { display:inline-block; border:1px solid #bdcec6; padding:7px 12px; border-radius:6px; margin-top:8px; font-size:.8125rem; font-weight:600; }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:80px; }
+    .about-copy p { margin:0 0 18px; color:var(--muted); }
+    .about-copy p:last-child { margin-bottom:0; }
+    details { margin-top:24px; border:1px solid var(--line); border-radius:10px; background:white; padding:18px 20px; }
+    summary { cursor:pointer; font-weight:650; font-size:.9375rem; }
+    details p { font-size:.9375rem; padding-top:14px; }
+    footer { border-top:1px solid var(--line); background:white; padding-block:30px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer p { margin:0; color:var(--muted); font-size:.8125rem; }
+    footer a { font-size:.875rem; }
+    @media(max-width:980px) { .hero { gap:35px; } .features { grid-template-columns:1fr 1fr; } .integration-grid,.about-grid { gap:40px; } }
+    @media(max-width:700px) {
+      .wrap { width:calc(100% - 40px); } .nav { min-height:82px; } nav { gap:16px; font-size:.8125rem; }
+      nav a:last-child { display:none; } .brand { font-size:.9375rem; } .brand small { font-size:.75rem; }
+      .hero { grid-template-columns:1fr; padding-block:46px; gap:36px; } h1 { letter-spacing:-2px; } .lead { font-size:1.0625rem; }
+      .operation { padding:22px; border-radius:16px; } .strip-inner { grid-template-columns:1fr; gap:18px; }
+      section { padding-block:48px; } .section-head { display:block; } .section-head>p { margin-top:18px; }
+      .integration-grid,.about-grid { grid-template-columns:1fr; gap:30px; } .features { gap:12px; }
+      .feature { padding:22px 18px; } .footer-inner { align-items:start; flex-direction:column; }
+    }
+    @media(max-width:480px) { .nav { flex-wrap:wrap; gap:12px; padding-block:16px; } nav { width:100%; padding-left:54px; gap:24px; } }
+    @media(max-width:390px) { .features { grid-template-columns:1fr; } .channels { gap:8px; } .channel { padding:15px 12px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#conteudo" aria-label="Central Marketplaces, início">
+        <span class="brand-mark" aria-hidden="true">cm</span>
+        <span>Central Marketplaces<small>Apresentação do aplicativo</small></span>
+      </a>
+      <nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#integracoes">Integrações</a><a href="#projeto">O projeto</a></nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Gestão própria de marketplaces</p>
+        <h1>Cada canal.<br><span>Uma operação.</span></h1>
+        <p class="lead">Um aplicativo de uso interno para organizar anúncios, preços, estoque e pedidos da empresa no Mercado Livre e na Shopee.</p>
+        <div class="actions"><a class="button" href="#recursos">Conhecer o projeto</a><a class="text-link" href="#integracoes">Como funciona</a></div>
+        <p class="hero-note">Uso restrito à empresa. Projeto em desenvolvimento.</p>
+      </div>
+      <div class="operation" role="img" aria-label="Diagrama ilustrativo do projeto: Mercado Livre e Shopee conectados à Central Marketplaces para organizar anúncios, preços, estoque e pedidos. As integrações estão em desenvolvimento.">
+        <div class="operation-top"><strong>Visão da integração</strong><span class="preview-label">ILUSTRATIVO</span></div>
+        <div class="channels"><div class="channel ml"><strong>Mercado Livre</strong><small>Conta da empresa</small></div><div class="channel shopee"><strong>Shopee</strong><small>Conta da empresa</small></div></div>
+        <div class="connector" aria-hidden="true"></div>
+        <div class="center-box"><strong>Central Marketplaces</strong><span>Organização da operação em um só lugar</span></div>
+        <div class="operations-grid"><span>Anúncios</span><span>Preços</span><span>Estoque</span><span>Pedidos</span></div>
+        <p class="operation-caption">Estrutura prevista para o aplicativo. Este diagrama apresenta o projeto e não representa uma conexão ativa com as plataformas.</p>
+      </div>
+    </div>
+    <div class="project-strip"><div class="wrap strip-inner">
+      <div class="strip-item"><strong>Finalidade</strong><span>Gestão das próprias contas da empresa</span></div>
+      <div class="strip-item"><strong>Acesso</strong><span>Autorização pelo titular de cada conta</span></div>
+      <div class="strip-item"><strong>Etapa atual</strong><span>Desenvolvimento das integrações</span></div>
+    </div></div>
+    <section id="recursos" class="wrap" aria-labelledby="recursos-titulo">
+      <div class="section-head"><div><p class="eyebrow">Recursos em implementação</p><h2>Da publicação ao pedido.</h2></div><p>O projeto reúne as rotinas necessárias para acompanhar e administrar a operação da empresa em diferentes canais.</p></div>
+      <div class="features">
+        <article class="feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Anúncios e catálogo</h3><p>Organizar produtos e seus vínculos com os anúncios de cada plataforma, incluindo informações, imagens e situação da publicação.</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 15l4-5 4 2 4-6"/></svg></div><h3>Preços e histórico</h3><p>Acompanhar preços, registrar sua evolução e apoiar a revisão dos valores de venda considerando custos e margem.</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v10M7 5l10 4"/></svg></div><h3>Estoque por canal</h3><p>Relacionar os produtos por SKU e preparar a sincronização das quantidades disponíveis entre as contas da empresa.</p></article>
+        <article class="feature"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8M8 16h5"/></svg></div><h3>Pedidos e envios</h3><p>Reunir informações de vendas, situação dos pedidos e andamento dos envios para facilitar o acompanhamento da operação.</p></article>
+      </div>
+    </section>
+    <section id="integracoes" class="integration-section" aria-labelledby="integracoes-titulo"><div class="wrap integration-grid">
+      <div class="integration-intro"><p class="eyebrow">Integração com as plataformas</p><h2>Conexões autorizadas.<br>Operação da empresa.</h2><p>As integrações são destinadas às contas administradas pela própria empresa, utilizando as APIs disponibilizadas pelos marketplaces e as permissões concedidas pelo titular.</p><span class="integration-note">Mercado Livre e Shopee · em desenvolvimento</span></div>
+      <ol class="steps">
+        <li><h3>Autorização da conta</h3><p>O titular conecta sua conta pelo fluxo de autorização da plataforma. O aplicativo utiliza os tokens concedidos para as operações permitidas.</p></li>
+        <li><h3>Organização dos dados</h3><p>Produtos, anúncios, preços e pedidos são relacionados para formar uma visão da operação e manter registros históricos.</p></li>
+        <li><h3>Gestão e acompanhamento</h3><p>Os recursos em implementação permitirão consultar informações e executar atualizações autorizadas de anúncios, preços e estoque.</p></li>
+      </ol>
+    </div></section>
+    <section id="projeto" class="wrap about-grid" aria-labelledby="projeto-titulo">
+      <div><p class="eyebrow">Sobre o aplicativo</p><h2>Ferramenta interna.<br>Objetivo definido.</h2></div>
+      <div class="about-copy"><p>A <strong>Central Marketplaces</strong> é um projeto de integração própria para a gestão de ecommerce. Sua finalidade é apoiar a administração das contas da empresa, com foco em organização de catálogo, histórico de preços e integração de estoque e pedidos.</p><p>Esta é a página pública de apresentação do projeto, hospedada no domínio <strong>consultasalarios.com</strong>. O painel operacional está em desenvolvimento e será destinado ao uso interno da empresa, sem cadastro público de usuários.</p>
+        <details id="privacidade"><summary>Dados e finalidade de uso</summary><p>O projeto prevê o uso dos dados operacionais necessários à gestão das contas autorizadas, como produtos, anúncios, preços, quantidades e situação dos pedidos. As credenciais de integração devem ser tratadas no ambiente do aplicativo, fora desta página pública.</p><p>Esta página de apresentação não possui formulário, não solicita senhas ou tokens e não utiliza cookies, ferramentas de análise ou scripts externos. Ela também não executa operações nas contas dos marketplaces.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><div><strong>Central Marketplaces</strong><p>Aplicativo de uso interno · apresentação do projeto</p></div><a href="https://consultasalarios.com/">consultasalarios.com</a></div></footer>
+</body>
+</html>
